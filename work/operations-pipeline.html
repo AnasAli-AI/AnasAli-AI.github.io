@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automate Operation Pipeline, Anas Ali</title>
+<meta name="description" content="An analysis of new students over two years, and a CP-SAT solver that plans three months of classes for 600+ students.">
+<link rel="canonical" href="https://anasali-ai.github.io/work/operations-pipeline.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Automate Operation Pipeline, Anas Ali">
+<meta property="og:description" content="An analysis of new students over two years, and a CP-SAT solver that plans three months of classes for 600+ students.">
+<meta property="og:url" content="https://anasali-ai.github.io/work/operations-pipeline.html">
+<meta property="og:image" content="https://anasali-ai.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f182b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="../index.html"><svg viewBox="-126.8 0 253.6 200" aria-hidden="true"><path fill="var(--logo-2)" d="M35.5 0L88.42 126L97.42 130.05L126.8 200L86.94 182L35.5 59.52L16.03 105.89L3.53 76.13ZM-3.53 152.44L-15.94 182L-48.5 200L-16.03 122.68ZM-7.23 146L74.82 146L81.96 163L-8.96 163Z"/><path fill="var(--logo-1)" d="M-35.5 0L23.09 139.5L-1.91 139.5L-35.5 59.52L-71.82 146L-32.87 146L-40.01 163L-78.96 163L-86.94 182L-126.8 200L-97.42 130.05L-88.42 126ZM10.69 169.5L35.69 169.5L48.5 200L15.94 182Z"/></svg><span>Anas Ali</span></a>
+  <nav aria-label="Main">
+    <ul class="nav">
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap doc">
+  <a class="back" href="../index.html#experience">Back to experience</a>
+  <article class="readme">
+    <div class="file"><code>README.md</code><span>Built at Proleaders</span></div>
+    <div class="md">
+      <h1>Automate Operation Pipeline</h1>
+      <p class="lede">An operations pipeline in two parts: an analysis of new students over two years, and a solver that plans the next three months of classes.</p>
+      <ul class="tags" aria-label="Built with"><li>Google OR-Tools</li><li>CP-SAT</li><li>Data analysis</li></ul>
+
+      <h2>Overview</h2>
+      <p>Planning classes takes two things: knowing how much demand is coming, and fitting it into the instructors, classrooms, and time slots you have. This pipeline covers both.</p>
+
+      <h2>Architecture</h2>
+      <figure class="arch" aria-label="Automate Operation Pipeline architecture">
+        <div class="nodes" style="--cols:5" data-edges="1>3 3>5 2>4 4>6 6>7 7>8">
+          <div class="n db half at" style="--c:1;--r:1;--nc:1;--nr:1"><b>Enrollment data</b><span>over two years</span></div>
+          <div class="n in half at" style="--c:1;--r:2;--nc:2;--nr:1"><b>Rules and resources</b><span>instructors, classrooms, time slots</span></div>
+          <div class="n half at" style="--c:2;--r:1;--nc:1;--nr:2"><b>New-student analysis</b><span>growth, seasons, returning students</span></div>
+          <div class="n half at" style="--c:2;--r:2;--nc:2;--nr:2"><b>CP-SAT model</b><span>each rule becomes a constraint</span></div>
+          <div class="n out half at" style="--c:3;--r:1;--nc:1;--nr:3"><b>Forecasts</b><span>sales and enrollment</span></div>
+          <div class="n ai half at" style="--c:3;--r:2;--nc:2;--nr:3"><b>Staged solver</b><span>highest priority first</span></div>
+          <div class="n out half at" style="--c:4;--r:2;--nc:2;--nr:4"><b><span class="nb">Three-month</span> plan</b><span>who teaches, where, and when</span></div>
+          <div class="n half at" style="--c:5;--r:2;--nc:2;--nr:5"><b>Human review</b><span>a person approves every action</span></div>
+        </div>
+        <figcaption class="legend"><span><i class="db"></i>Data</span><span><i class="in"></i>Input</span><span><i class="ai"></i>Solver</span><span><i class="out"></i>Result</span></figcaption>
+      </figure>
+
+      <h2>Part 1: new-student analysis</h2>
+      <p>The analysis uses over two years of enrollment data to answer four questions:</p>
+      <ul>
+        <li>Is the number of new students growing?</li>
+        <li>How do the quarters of each year compare?</li>
+        <li>How much do Ramadan and the Eids move new enrollments?</li>
+        <li>After a first course, how many students take another?</li>
+      </ul>
+      <p>Ramadan and the Eids fall on different dates every year, so I compared Hijri months as well as calendar quarters. Without that, a holiday that moved can look like growth or decline. The findings inform sales forecasting and enrollment projections.</p>
+
+      <h2>Part 2: the three-month plan</h2>
+      <ol>
+        <li><strong>Gather the rules.</strong> Domain experts and I listed the business rules and operational constraints.</li>
+        <li><strong>Model them.</strong> Each rule became a constraint in Google OR-Tools. The model describes what a valid plan looks like, and the solver searches for one.</li>
+        <li><strong>Solve in stages.</strong> The solver takes the highest priority first. It checks instructors, classrooms, and time slots together, so nobody is booked twice.</li>
+        <li><strong>Review.</strong> The plan is a recommendation. A person approves every action before it happens.</li>
+      </ol>
+
+      <h2>Results</h2>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Measure</th><th scope="col">Result</th></tr></thead>
+        <tbody>
+          <tr><td>Students scheduled</td><td>600+</td></tr>
+          <tr><td>Length of the plan</td><td>Three months</td></tr>
+          <tr><td>Full-time instructor capacity used</td><td>84%+</td></tr>
+        </tbody>
+      </table></div>
+      <p>Capacity used compares the sessions full-time instructors teach with the sessions they could teach in the same period, after rest time is taken out.</p>
+
+      <h2>What stays private</h2>
+      <p>The schedules, names, and business results belong to the company, so they aren't shown here.</p>
+    </div>
+  </article>
+  <a class="next" href="ai-ats.html"><span>Next project</span><strong>AI-Powered ATS</strong></a>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Anas Ali Shaheen</span>
+    <ul class="nav">
+      <li><a href="mailto:anasaliaidev@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/anasali-ai/">LinkedIn</a></li>
+      <li><a href="https://github.com/AnasAli-AI">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

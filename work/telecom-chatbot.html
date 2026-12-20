@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egyptian Telecom RAG Chatbot, Anas Ali</title>
+<meta name="description" content="A bilingual RAG chatbot for Vodafone Egypt's plans and services, with hybrid search, reranking, and links to its sources.">
+<link rel="canonical" href="https://anasali-ai.github.io/work/telecom-chatbot.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Egyptian Telecom RAG Chatbot, Anas Ali">
+<meta property="og:description" content="A bilingual RAG chatbot for Vodafone Egypt's plans and services, with hybrid search, reranking, and links to its sources.">
+<meta property="og:url" content="https://anasali-ai.github.io/work/telecom-chatbot.html">
+<meta property="og:image" content="https://anasali-ai.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f182b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="../index.html"><svg viewBox="-126.8 0 253.6 200" aria-hidden="true"><path fill="var(--logo-2)" d="M35.5 0L88.42 126L97.42 130.05L126.8 200L86.94 182L35.5 59.52L16.03 105.89L3.53 76.13ZM-3.53 152.44L-15.94 182L-48.5 200L-16.03 122.68ZM-7.23 146L74.82 146L81.96 163L-8.96 163Z"/><path fill="var(--logo-1)" d="M-35.5 0L23.09 139.5L-1.91 139.5L-35.5 59.52L-71.82 146L-32.87 146L-40.01 163L-78.96 163L-86.94 182L-126.8 200L-97.42 130.05L-88.42 126ZM10.69 169.5L35.69 169.5L48.5 200L15.94 182Z"/></svg><span>Anas Ali</span></a>
+  <nav aria-label="Main">
+    <ul class="nav">
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap doc">
+  <a class="back" href="../index.html#projects">Back to projects</a>
+  <article class="readme">
+    <div class="file"><code>README.md</code><a href="https://github.com/AnasAli-AI/Egyptian-Telecom-Chatbot">Code on GitHub</a></div>
+    <div class="md">
+      <h1>Egyptian Telecom RAG Chatbot</h1>
+      <p class="lede">A RAG chatbot that shows its sources. It covers Vodafone Egypt's plans, services, and support pages. Ask in Arabic or English and it answers in the same language.</p>
+      <ul class="tags" aria-label="Built with"><li>Python</li><li>LangChain</li><li>ChromaDB</li><li>Hugging Face</li><li>Groq</li><li>Pydantic</li><li>Streamlit</li></ul>
+
+      <h2>Overview</h2>
+      <p>Plan names, prices, and short codes have to be exact, and a language model on its own can make them up. So this one may only use text it has just retrieved from the company's website.</p>
+      <ul>
+        <li>Combines search by meaning with search by exact words.</li>
+        <li>Detects the topic of a question and narrows the search to it.</li>
+        <li>Shows the pages behind each answer.</li>
+        <li>Says so when the answer isn't there, and points to Vodafone support.</li>
+      </ul>
+
+      <h2>Architecture</h2>
+      <h3>Preparing the data</h3>
+      <figure class="arch" aria-label="How the data is prepared">
+        <div class="nodes six" style="--cols:6" data-edges="1>2 2>3 3>4 4>5 4>6 5>7">
+          <div class="n in" style="--c:1;--r:1/span 2"><b>Vodafone site</b><span>30 pages</span></div>
+          <div class="n" style="--c:2;--r:1/span 2"><b>Scraper</b><span>Playwright</span></div>
+          <div class="n" style="--c:3;--r:1/span 2"><b>Cleaner</b><span>drops menus and code</span></div>
+          <div class="n" style="--c:4;--r:1/span 2"><b>Chunker</b><span>216 chunks</span></div>
+          <div class="n ai half" style="--c:5;--r:1"><b>Embeddings</b><span>E5 large</span></div>
+          <div class="n db half" style="--c:5;--r:2"><b>Word index</b><span>BM25</span></div>
+          <div class="n db" style="--c:6;--r:1"><b>ChromaDB</b><span>vectors</span></div>
+        </div>
+      </figure>
+      <h3>Answering a question</h3>
+      <figure class="arch" aria-label="How a question is answered">
+        <div class="nodes six" style="--cols:6" data-edges="1>2 2>3 2>4 3>5 4>5 5>6 6>7">
+          <div class="n in" style="--c:1;--r:1/span 2"><b>Question</b><span>Arabic or English</span></div>
+          <div class="n" style="--c:2;--r:1/span 2"><b>Topic detector</b><span>by keyword</span></div>
+          <div class="n half" style="--c:3;--r:1"><b>Vector search</b><span>top 5 by meaning</span></div>
+          <div class="n half" style="--c:3;--r:2"><b>Word search</b><span>top 5 by exact words</span></div>
+          <div class="n ai" style="--c:4;--r:1/span 2"><b>Reranker</b><span>keeps the best 3</span></div>
+          <div class="n ai" style="--c:5;--r:1/span 2"><b>Llama 3.3 70B</b><span>writes from those 3 only</span></div>
+          <div class="n out" style="--c:6;--r:1/span 2"><b>Answer</b><span>with its sources</span></div>
+        </div>
+        <figcaption class="legend"><span><i class="in"></i>Input</span><span><i class="ai"></i>AI model</span><span><i class="db"></i>Index</span><span><i class="out"></i>Result</span></figcaption>
+      </figure>
+
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Scrape.</strong> Playwright reads the site. Some prices only exist inside images, so Gemini reads those.</li>
+        <li><strong>Clean.</strong> Menus and leftover code are removed, and Arabic-Indic numerals become Western digits.</li>
+        <li><strong>Chunk.</strong> FAQ pages split by question. Other pages split at sentence ends, up to 1,500 characters.</li>
+        <li><strong>Index.</strong> The chunks go into ChromaDB as vectors, and into a BM25 index for exact words.</li>
+        <li><strong>Retrieve.</strong> Each search returns 5 chunks. FlashRank scores them against the question and keeps 3.</li>
+        <li><strong>Answer.</strong> Llama 3.3 70B writes from those 3 chunks and links the pages they came from.</li>
+      </ol>
+
+      <h2>Tech stack</h2>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Part</th><th scope="col">Built with</th></tr></thead>
+        <tbody>
+          <tr><td>Scraping</td><td>Playwright, Gemini for images</td></tr>
+          <tr><td>Embeddings</td><td><code>intfloat/multilingual-e5-large</code></td></tr>
+          <tr><td>Vector store</td><td>ChromaDB</td></tr>
+          <tr><td>Word search</td><td>BM25, with <code>rank-bm25</code></td></tr>
+          <tr><td>Reranking</td><td>FlashRank</td></tr>
+          <tr><td>Answers</td><td>Llama 3.3 70B on Groq</td></tr>
+          <tr><td>Interface</td><td>Streamlit</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Run it locally</h2>
+      <p>You need a Groq key and a Gemini key. Copy <code>.env.example</code> to <code>.env</code> and add them there.</p>
+<pre><code>git clone https://github.com/AnasAli-AI/Egyptian-Telecom-Chatbot
+cd Egyptian-Telecom-Chatbot
+pip install -r requirements.txt
+
+python -m src.helpers.cleaner      # clean the scraped pages
+python -m src.services.chunker     # split them into chunks
+python -m src.services.embedder    # build the vector database
+streamlit run app.py</code></pre>
+
+      <h2>Limits and next steps</h2>
+      <p>It covers Vodafone Egypt today. Orange, Etisalat, and WE are the next providers to add, along with scheduled updates so prices stay current.</p>
+    </div>
+  </article>
+  <a class="next" href="egyptian-translator.html"><span>Next project</span><strong>Egyptian AR–EN Translator</strong></a>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Anas Ali Shaheen</span>
+    <ul class="nav">
+      <li><a href="mailto:anasaliaidev@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/anasali-ai/">LinkedIn</a></li>
+      <li><a href="https://github.com/AnasAli-AI">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

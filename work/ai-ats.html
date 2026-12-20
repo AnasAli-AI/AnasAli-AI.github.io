@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Powered ATS, Anas Ali</title>
+<meta name="description" content="An applicant tracking system that parsed and ranked 500+ CVs, books interviews, and sorts the email replies.">
+<link rel="canonical" href="https://anasali-ai.github.io/work/ai-ats.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI-Powered ATS, Anas Ali">
+<meta property="og:description" content="An applicant tracking system that parsed and ranked 500+ CVs, books interviews, and sorts the email replies.">
+<meta property="og:url" content="https://anasali-ai.github.io/work/ai-ats.html">
+<meta property="og:image" content="https://anasali-ai.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f182b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="../index.html"><svg viewBox="-126.8 0 253.6 200" aria-hidden="true"><path fill="var(--logo-2)" d="M35.5 0L88.42 126L97.42 130.05L126.8 200L86.94 182L35.5 59.52L16.03 105.89L3.53 76.13ZM-3.53 152.44L-15.94 182L-48.5 200L-16.03 122.68ZM-7.23 146L74.82 146L81.96 163L-8.96 163Z"/><path fill="var(--logo-1)" d="M-35.5 0L23.09 139.5L-1.91 139.5L-35.5 59.52L-71.82 146L-32.87 146L-40.01 163L-78.96 163L-86.94 182L-126.8 200L-97.42 130.05L-88.42 126ZM10.69 169.5L35.69 169.5L48.5 200L15.94 182Z"/></svg><span>Anas Ali</span></a>
+  <nav aria-label="Main">
+    <ul class="nav">
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap doc">
+  <a class="back" href="../index.html#experience">Back to experience</a>
+  <article class="readme">
+    <div class="file"><code>README.md</code><span>Built at AiTech</span></div>
+    <div class="md">
+      <h1>AI-Powered ATS</h1>
+      <p class="lede">An applicant tracking system that collects and ranks candidates, books the interviews, and reads the replies.</p>
+      <ul class="tags" aria-label="Built with"><li>MongoDB</li><li>Llama 3.1 8B</li><li>Google Calendar API</li><li>Zoom API</li><li>Gmail API</li></ul>
+
+      <h2>Overview</h2>
+      <p>Hiring repeats the same steps for every candidate: read the CV, compare it with the others, agree on a time, and handle the people who need to move it. This system automates those steps from the first CV to the booked interview.</p>
+
+      <h2>Architecture</h2>
+      <h3>Ranking the candidates</h3>
+      <figure class="arch" aria-label="How candidates are ranked">
+        <div class="nodes" style="--cols:5" data-edges="1>2 2>3 3>4 3>5 4>6 5>6">
+          <div class="n in" style="--c:1;--r:1/span 2"><b>LinkedIn</b><span>candidate CVs</span></div>
+          <div class="n" style="--c:2;--r:1/span 2"><b>Scraper and parser</b><span>turns each CV into a record</span></div>
+          <div class="n db" style="--c:3;--r:1/span 2"><b>MongoDB</b><span>500+ parsed CVs</span></div>
+          <div class="n half" style="--c:4;--r:1"><b>Weighted scoring</b><span>a score per candidate</span></div>
+          <div class="n ai half" style="--c:4;--r:2"><b>LLM evaluation</b><span>a model judges the CV</span></div>
+          <div class="n out" style="--c:5;--r:1/span 2"><b>Ranked list</b><span>both results combined</span></div>
+        </div>
+      </figure>
+      <h3>Booking the interviews</h3>
+      <figure class="arch" aria-label="How interviews are booked">
+        <div class="nodes loop" style="--cols:5" data-edges="1>2 2>3 3>4 4>5 4~2:Reschedule">
+          <div class="n in" style="--c:1"><b>Ranked candidate</b><span>from the list above</span></div>
+          <div class="n" style="--c:2"><b>Scheduler</b><span>Google Calendar, Zoom, and Gmail</span></div>
+          <div class="n in" style="--c:3"><b>Email reply</b><span>from the candidate</span></div>
+          <div class="n ai" style="--c:4"><b>Reply classifier</b><span>Llama 3.1 8B</span></div>
+          <div class="n out" style="--c:5"><b>Confirmed or declined</b></div>
+        </div>
+        <figcaption class="legend"><span><i class="in"></i>Input</span><span><i class="ai"></i>AI model</span><span><i class="db"></i>Database</span><span><i class="out"></i>Result</span></figcaption>
+      </figure>
+
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Collect.</strong> 500+ CVs were scraped from LinkedIn and parsed into MongoDB.</li>
+        <li><strong>Score.</strong> Each candidate gets a weighted score and a separate evaluation from a language model.</li>
+        <li><strong>Rank.</strong> The two results are combined into one hybrid ranking.</li>
+        <li><strong>Book.</strong> The scheduler sets up the interview through the Google Calendar, Zoom, and Gmail APIs.</li>
+        <li><strong>Read the replies.</strong> Llama 3.1 8B sorts each email into a confirmation, a decline, or a request to reschedule. Reschedules go back to the scheduler.</li>
+      </ol>
+
+      <h2>Results</h2>
+      <ul>
+        <li>500+ CVs parsed and ranked.</li>
+        <li>Interview scheduling is automated, including the confirmations, declines, and reschedules that come back by email.</li>
+      </ul>
+
+      <h2>Tech stack</h2>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Part</th><th scope="col">Built with</th></tr></thead>
+        <tbody>
+          <tr><td>Storage</td><td>MongoDB</td></tr>
+          <tr><td>Ranking</td><td>Weighted scoring and LLM evaluation</td></tr>
+          <tr><td>Scheduling</td><td>Google Calendar, Zoom, and Gmail APIs</td></tr>
+          <tr><td>Reply classifier</td><td>Llama 3.1 8B</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </article>
+  <a class="next" href="meeting-analysis.html"><span>Next project</span><strong>Real-Time Meeting Analysis</strong></a>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Anas Ali Shaheen</span>
+    <ul class="nav">
+      <li><a href="mailto:anasaliaidev@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/anasali-ai/">LinkedIn</a></li>
+      <li><a href="https://github.com/AnasAli-AI">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

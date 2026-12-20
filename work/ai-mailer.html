@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Mailer, Anas Ali</title>
+<meta name="description" content="An outreach tool that writes a personal email for every lead, keeps drafts for review, and sends them within Gmail limits.">
+<link rel="canonical" href="https://anasali-ai.github.io/work/ai-mailer.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Mailer, Anas Ali">
+<meta property="og:description" content="An outreach tool that writes a personal email for every lead, keeps drafts for review, and sends them within Gmail limits.">
+<meta property="og:url" content="https://anasali-ai.github.io/work/ai-mailer.html">
+<meta property="og:image" content="https://anasali-ai.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f182b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="../index.html"><svg viewBox="-126.8 0 253.6 200" aria-hidden="true"><path fill="var(--logo-2)" d="M35.5 0L88.42 126L97.42 130.05L126.8 200L86.94 182L35.5 59.52L16.03 105.89L3.53 76.13ZM-3.53 152.44L-15.94 182L-48.5 200L-16.03 122.68ZM-7.23 146L74.82 146L81.96 163L-8.96 163Z"/><path fill="var(--logo-1)" d="M-35.5 0L23.09 139.5L-1.91 139.5L-35.5 59.52L-71.82 146L-32.87 146L-40.01 163L-78.96 163L-86.94 182L-126.8 200L-97.42 130.05L-88.42 126ZM10.69 169.5L35.69 169.5L48.5 200L15.94 182Z"/></svg><span>Anas Ali</span></a>
+  <nav aria-label="Main">
+    <ul class="nav">
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap doc">
+  <a class="back" href="../index.html#experience">Back to experience</a>
+  <article class="readme">
+    <div class="file"><code>README.md</code><span>Built at AiTech</span></div>
+    <div class="md">
+      <h1>AI Mailer</h1>
+      <p class="lede">An outreach tool that writes a personal email for every lead in an Excel sheet, keeps the drafts for review, and sends them gradually.</p>
+      <ul class="tags" aria-label="Built with"><li>FastAPI</li><li>Ollama</li><li>SQLite</li><li>Gmail</li></ul>
+
+      <h2>Overview</h2>
+      <p>Writing a personal email to each lead by hand is slow, and sending many at once can run into Gmail's limits. AI Mailer handles both. It writes from the lead's own data, and it spreads the sending out.</p>
+
+      <h2>Architecture</h2>
+      <figure class="arch" aria-label="AI Mailer architecture">
+        <div class="nodes six" style="--cols:6" data-edges="1>2 2>3 3>4 4>5 5>6">
+          <div class="n in" style="--c:1"><b>Excel sheet</b><span>lead data</span></div>
+          <div class="n" style="--c:2"><b>FastAPI</b><span>runs the workflow</span></div>
+          <div class="n ai" style="--c:3"><b>Ollama</b><span>writes an email per lead</span></div>
+          <div class="n db" style="--c:4"><b>SQLite</b><span>drafts to review</span></div>
+          <div class="n" style="--c:5"><b>Sender</b><span>staggered and capped</span></div>
+          <div class="n out" style="--c:6"><b>Gmail</b><span>emails sent</span></div>
+        </div>
+        <figcaption class="legend"><span><i class="in"></i>Input</span><span><i class="ai"></i>AI model</span><span><i class="db"></i>Database</span><span><i class="out"></i>Result</span></figcaption>
+      </figure>
+
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Load the leads.</strong> The FastAPI workflow reads the lead data from an Excel sheet.</li>
+        <li><strong>Write.</strong> A model running in Ollama writes a personalized email for each lead.</li>
+        <li><strong>Review.</strong> Every draft is stored in SQLite, so it can be checked before it goes out.</li>
+        <li><strong>Send.</strong> Emails go out one after another over time, never using more than 80% of Gmail's daily limits.</li>
+      </ol>
+
+      <h2>Tech stack</h2>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Part</th><th scope="col">Built with</th></tr></thead>
+        <tbody>
+          <tr><td>Workflow</td><td>FastAPI</td></tr>
+          <tr><td>Writing</td><td>Ollama</td></tr>
+          <tr><td>Draft storage</td><td>SQLite</td></tr>
+          <tr><td>Lead data</td><td>Excel</td></tr>
+          <tr><td>Sending</td><td>Gmail, capped at 80% of its daily limits</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </article>
+  <a class="next" href="facebook-data-extraction.html"><span>Next project</span><strong>Facebook Data Extraction</strong></a>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Anas Ali Shaheen</span>
+    <ul class="nav">
+      <li><a href="mailto:anasaliaidev@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/anasali-ai/">LinkedIn</a></li>
+      <li><a href="https://github.com/AnasAli-AI">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>

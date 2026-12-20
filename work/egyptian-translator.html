@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Egyptian AR–EN Translator, Anas Ali</title>
+<meta name="description" content="Fine-tuning Helsinki-NLP's opus-mt-ar-en on Egyptian Arabic dialogue, with BLEU scores and sample translations.">
+<link rel="canonical" href="https://anasali-ai.github.io/work/egyptian-translator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Egyptian AR–EN Translator, Anas Ali">
+<meta property="og:description" content="Fine-tuning Helsinki-NLP's opus-mt-ar-en on Egyptian Arabic dialogue, with BLEU scores and sample translations.">
+<meta property="og:url" content="https://anasali-ai.github.io/work/egyptian-translator.html">
+<meta property="og:image" content="https://anasali-ai.github.io/assets/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f6f8fc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f182b" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="../assets/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&amp;family=IBM+Plex+Sans:wght@400;600&amp;display=swap">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap top">
+  <a class="brand" href="../index.html"><svg viewBox="-126.8 0 253.6 200" aria-hidden="true"><path fill="var(--logo-2)" d="M35.5 0L88.42 126L97.42 130.05L126.8 200L86.94 182L35.5 59.52L16.03 105.89L3.53 76.13ZM-3.53 152.44L-15.94 182L-48.5 200L-16.03 122.68ZM-7.23 146L74.82 146L81.96 163L-8.96 163Z"/><path fill="var(--logo-1)" d="M-35.5 0L23.09 139.5L-1.91 139.5L-35.5 59.52L-71.82 146L-32.87 146L-40.01 163L-78.96 163L-86.94 182L-126.8 200L-97.42 130.05L-88.42 126ZM10.69 169.5L35.69 169.5L48.5 200L15.94 182Z"/></svg><span>Anas Ali</span></a>
+  <nav aria-label="Main">
+    <ul class="nav">
+      <li><a href="../index.html#experience">Experience</a></li>
+      <li><a href="../index.html#projects">Projects</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main">
+<div class="wrap doc">
+  <a class="back" href="../index.html#projects">Back to projects</a>
+  <article class="readme">
+    <div class="file"><code>README.md</code><a href="https://github.com/AnasAli-AI/Fine-Tune-Helsinki">Code on GitHub</a></div>
+    <div class="md">
+      <h1>Egyptian AR–EN Translator</h1>
+      <p class="lede">Helsinki-NLP's opus-mt-ar-en, fine-tuned on Egyptian dialogue. The goal is better dialect translation than standard Arabic models give.</p>
+      <ul class="tags" aria-label="Built with"><li>Python</li><li>Hugging Face Transformers</li><li>SacreBLEU</li></ul>
+
+      <h2>Overview</h2>
+      <p>Most Arabic translation models learn from standard Arabic, and everyday Egyptian speech is different. The data here is dialogue: short spoken lines, about 26 characters each, with little context to lean on.</p>
+
+      <h2>Architecture</h2>
+      <figure class="arch" aria-label="Training pipeline">
+        <div class="nodes" style="--cols:5" data-edges="1>2 2>3 3>4 4>5">
+          <div class="n in" style="--c:1"><b>Egyptian dialogue</b><span>3,457 lines to train, 865 to test</span></div>
+          <div class="n" style="--c:2"><b>Tokenizer</b><span>up to 128 tokens a line</span></div>
+          <div class="n ai" style="--c:3"><b>Fine-tuning</b><span><span class="nb">opus-mt-ar-en</span>, 3 epochs</span></div>
+          <div class="n" style="--c:4"><b>SacreBLEU</b><span>scores every epoch</span></div>
+          <div class="n out" style="--c:5"><b>Best model</b><span>epoch 2, 21.59 BLEU</span></div>
+        </div>
+        <figcaption class="legend"><span><i class="in"></i>Dataset</span><span><i class="ai"></i>AI model</span><span><i class="out"></i>Result</span></figcaption>
+      </figure>
+
+      <h2>Training setup</h2>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Setting</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          <tr><td>Base model</td><td><code>Helsinki-NLP/opus-mt-ar-en</code></td></tr>
+          <tr><td>Dataset</td><td><code>fr3on/egyptian-dialogue</code></td></tr>
+          <tr><td>Epochs</td><td>3, with early stopping</td></tr>
+          <tr><td>Batch size</td><td>32</td></tr>
+          <tr><td>Learning rate</td><td>5e-5, with 100 warmup steps</td></tr>
+          <tr><td>Precision</td><td>fp16</td></tr>
+          <tr><td>Training time</td><td>Under 4 minutes on one GPU</td></tr>
+        </tbody>
+      </table></div>
+
+      <h2>Results</h2>
+      <p>Loss kept falling in the third epoch, but BLEU slipped, so the second one was kept.</p>
+      <div class="scroll"><table>
+        <thead><tr><th scope="col">Epoch</th><th scope="col" class="n">Training loss</th><th scope="col" class="n">Validation loss</th><th scope="col" class="n">BLEU</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="n">2.167</td><td class="n">1.927</td><td class="n">18.46</td></tr>
+          <tr class="best"><td>2, kept</td><td class="n">1.686</td><td class="n">1.763</td><td class="n">21.59</td></tr>
+          <tr><td>3</td><td class="n">1.349</td><td class="n">1.728</td><td class="n">21.40</td></tr>
+        </tbody>
+      </table></div>
+      <h3>Sample translations</h3>
+      <div class="scroll"><table class="said">
+        <thead><tr><th scope="col">Human translation</th><th scope="col">The model's translation</th></tr></thead>
+        <tbody>
+          <tr><td>We did.</td><td>We did.</td></tr>
+          <tr><td>Stay still. Don't move!</td><td>Stay still!</td></tr>
+          <tr><td>I'm not being awkward, Raeefa.</td><td>I'm not disappointed, Raeefa.</td></tr>
+          <tr><td>How are you, dear?</td><td>How are you, girls?</td></tr>
+        </tbody>
+      </table></div>
+      <p>Short lines come out well. Terms of endearment are still taken literally, which is how "dear" became "girls".</p>
+
+      <h2>Run it</h2>
+      <p>Install the packages, open <code>Fine_Tune_Helsinki.ipynb</code>, and run the cells in order. A GPU is recommended.</p>
+<pre><code>pip install transformers datasets evaluate sacrebleu sentencepiece</code></pre>
+    </div>
+  </article>
+  <a class="next" href="telecom-chatbot.html"><span>Next project</span><strong>Egyptian Telecom RAG Chatbot</strong></a>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>Anas Ali Shaheen</span>
+    <ul class="nav">
+      <li><a href="mailto:anasaliaidev@gmail.com">Email</a></li>
+      <li><a href="https://www.linkedin.com/in/anasali-ai/">LinkedIn</a></li>
+      <li><a href="https://github.com/AnasAli-AI">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+<script src="../assets/site.js"></script>
+</body>
+</html>
