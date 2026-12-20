@@ -79,9 +79,12 @@ a:hover { text-decoration-thickness: .18em; }
 
 /* Opening screen */
 .hero { padding-top: clamp(2rem, 5vw, 3.75rem); }
-.hero h1 { font-size: clamp(2.3rem, 1rem + 4.5vw, 4.5rem); line-height: 1.1; letter-spacing: -.035em; }
+.hero h1 { font-size: clamp(2.3rem, .6rem + 4.2vw, 4.1rem); line-height: 1.1; letter-spacing: -.035em; }
 .intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 1.5rem 3rem; align-items: end; margin-top: clamp(1.5rem, 3.5vw, 2.25rem); }
 .intro .lede, .intro .actions { margin-top: 0; }
+.hero-main { display: grid; grid-template-columns: minmax(0, 1fr) clamp(15rem, 25vw, 19rem); gap: 1.75rem clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.hero-main .intro { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+.me { display: block; width: 100%; height: auto; aspect-ratio: 1; padding: 7px; border: 2px solid var(--accent); border-radius: 50%; background: var(--paper); object-fit: cover; object-position: 50% 30%; }
 .lede { max-width: 50ch; margin-top: 1.25rem; color: var(--muted); font-size: clamp(1.125rem, 1.02rem + .45vw, 1.3rem); line-height: 1.55; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.9rem; }
 .btn {
@@ -214,6 +217,8 @@ tr.best td { font-weight: 600; }
 }
 
 @media (max-width: 900px) {
+  .hero-main { grid-template-columns: minmax(0, 1fr); }
+  .me { order: -1; width: 8rem; padding: 5px; }
   .intro { grid-template-columns: minmax(0, 1fr); }
   .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
